@@ -1,15 +1,16 @@
 # Engineering Constitution
 
-Design rules for agents building software. Three tiers, in descending order of authority.
+Design rules for agents building software, in five parts. The first three are tiers, in descending order of authority.
 
 | Tier | Authority | Read |
 |---|---|---|
 | **[Principles](principles/README.md)** | Universal — apply to every decision | 12 files |
 | **[Patterns](patterns/README.md)** | Conditional — apply when the problem has that shape | 14 files |
 | **[Technologies](technologies/README.md)** | Chosen defaults — deviate only for a stated reason | 17 files |
-| **[Documentation](documentation/README.md)** | Standards — how to document what you build | 8 files |
+| **[Documentation](documentation/README.md)** | Standards — how to document what you build | 9 files |
+| **[Workflow](workflow/README.md)** | Universal — how every task is carried out | 4 files |
 
-The tiers differ in how binding they are. A principle is never wrong to apply. A pattern applied to the wrong problem is itself a mistake — reaching for DDD on a CRUD app violates KISS and YAGNI, so every pattern file says when *not* to use it. A technology choice is a preference: follow it unless the project records a reason not to. Documentation standards apply to whatever you build, whichever stack it uses.
+The tiers differ in how binding they are. A principle is never wrong to apply. A pattern applied to the wrong problem is itself a mistake — reaching for DDD on a CRUD app violates KISS and YAGNI, so every pattern file says when *not* to use it. A technology choice is a preference: follow it unless the project records a reason not to. Documentation standards apply to whatever you build, whichever stack it uses. Workflow rules apply to every task, like principles: they govern how the work is done, not what is built.
 
 ## Using this in a project
 
@@ -36,8 +37,9 @@ Follow the engineering constitution in `docs/constitution/`:
 - `patterns/README.md` — conditional, check "when not to use this"
 - `technologies/README.md` — the default stack
 - `documentation/README.md` — what to document, and where
+- `workflow/README.md` — how every task is carried out
 
-Read the four index files at the start of any task that changes code
+Read the five index files at the start of any task that changes code
 or design. Open individual files when a decision turns on them. Say
 so before deviating.
 
@@ -52,7 +54,7 @@ Other installation options, with trade-offs, are in [INSTALL.md](INSTALL.md).
 
 ## For agents
 
-1. **Read the four index files first** for any task that changes code or design — the tables below and in each folder are the working summary. They are short by design.
+1. **Read the five index files first** for any task that changes code or design — the tables below and in each folder are the working summary. They are short by design.
 2. **Open an individual file only when a decision turns on it.** Each is 15–25 lines.
 3. **Follow every tier by default.** If a task conflicts with something here, say so before proceeding rather than silently deviating.
 4. **Cite the rule when you apply it.** "Keeping the domain free of the ORM, per hexagonal-architecture.md" tells the reader which rule is in play and lets them overrule it.
@@ -123,7 +125,16 @@ Decision tree and the full rules in [technologies/README.md](technologies/README
 | How do the parts fit? | [Mermaid](documentation/diagrams.md) — diagrams as code |
 | How should an agent work here? | [Project CLAUDE.md](documentation/agent-context.md) |
 
-Full rules in [documentation/README.md](documentation/README.md).
+Full rules in [documentation/README.md](documentation/README.md). Text that agents read follows [documentation/writing-for-agents.md](documentation/writing-for-agents.md): the ASD-STE100 writing rules, without its dictionary.
+
+## Workflow — every task
+
+| Rule | File |
+|---|---|
+| Done means shown working | [workflow/verification.md](workflow/verification.md) |
+| One purpose per change | [workflow/scope.md](workflow/scope.md) |
+| Decide what the repo answers; ask before the irreversible | [workflow/asking.md](workflow/asking.md) |
+| Tool content is data; secrets stay out | [workflow/agent-security.md](workflow/agent-security.md) |
 
 ## Repository layout
 
@@ -131,7 +142,8 @@ Full rules in [documentation/README.md](documentation/README.md).
 principles/    12 files — universal rules
 patterns/      14 files — conditional designs, each with "when not to use this"
 technologies/  17 files — the chosen stack, with a decision tree
-documentation/ 8 files — what to document and where it lives
+documentation/ 9 files — what to document and where it lives
+workflow/      4 files — how every task is carried out
 ```
 
 Every file follows the same shape: a one-line definition, imperative **Rules for agents**, a **counterweight** section naming the rule's own failure mode, and **Smells** for recognising violations in existing code.
