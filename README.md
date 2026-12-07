@@ -26,6 +26,8 @@ Pull updates later:
 git subtree pull --prefix docs/constitution constitution main --squash
 ```
 
+Merge the pull request that adds or pulls it with a **merge commit**, never a squash. `git subtree pull` finds the last pull from the `git-subtree-split` line in the squashed commit, and a squash-merge removes it.
+
 Then add to the project's `CLAUDE.md`:
 
 ```markdown
@@ -35,11 +37,13 @@ Follow the engineering constitution in `docs/constitution/`:
 - `technologies/README.md` — the default stack
 - `documentation/README.md` — what to document, and where
 
-Read the four index files at the start of a task. Open individual
-files when a decision turns on them. Say so before deviating.
+Read the four index files at the start of any task that changes code
+or design. Open individual files when a decision turns on them. Say
+so before deviating.
 
 `docs/constitution/` is vendored — never edit it here. Change it
-upstream and pull.
+upstream and pull. Merge a pull of it with a merge commit, never a
+squash: the squash drops the marker the next `git subtree pull` needs.
 ```
 
 **Never edit the vendored copy.** A local edit drifts from upstream and, worse, lets an inconvenient rule be quietly softened in the one place nobody reviews. Change it upstream, then pull. Add a CODEOWNERS entry on the path if the project enforces review.
@@ -48,7 +52,7 @@ Other installation options, with trade-offs, are in [INSTALL.md](INSTALL.md).
 
 ## For agents
 
-1. **Read the four index files first** — the tables below and in each folder are the working summary. They are short by design.
+1. **Read the four index files first** for any task that changes code or design — the tables below and in each folder are the working summary. They are short by design.
 2. **Open an individual file only when a decision turns on it.** Each is 15–25 lines.
 3. **Follow every tier by default.** If a task conflicts with something here, say so before proceeding rather than silently deviating.
 4. **Cite the rule when you apply it.** "Keeping the domain free of the ORM, per hexagonal-architecture.md" tells the reader which rule is in play and lets them overrule it.
