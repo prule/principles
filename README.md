@@ -63,7 +63,7 @@ Other installation options, with trade-offs, are in [INSTALL.md](INSTALL.md).
 
 | Principle | Rule |
 |---|---|
-| [SOLID](principles/solid.md) | Five OO design rules; umbrella for SRP, Open/Closed, Dependency Inversion. |
+| [SOLID](principles/solid.md) | Liskov substitution and interface segregation; S, O and D have their own files. |
 | [DRY](principles/dry.md) | One authoritative home per piece of knowledge — but duplication beats a wrong abstraction. |
 | [KISS](principles/kiss.md) | The simplest thing that fully solves the stated problem. |
 | [YAGNI](principles/yagni.md) | Build what is asked for now; no speculative features. |
