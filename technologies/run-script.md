@@ -5,6 +5,7 @@ Every repo has an executable `./run` at its root with the same task names, so a 
 ## Rules for agents
 - The standard tasks, with exactly these names: `setup` installs the pinned tools and dependencies and registers the git hooks, and is safe to run again. `dev` starts the app locally. `build` produces what ships. `test` formats and fixes, lints, then runs the unit tests. `verify` is the done-check: check-only lint, build, every test. `./run` alone, or `./run help`, lists the tasks.
 - A standard task that cannot apply, such as `dev` in a library, exits 1 with one line saying why.
+- A suite too slow for the pre-push hook, such as macOS e2e or a DMG build, gets its own task (`./run e2e`) that `CLAUDE.md`'s done-check names (`quality-gates.md`). `verify` runs everything else.
 - Keep `./run` thin. Each task calls the stack's own tool (`pnpm run test`, `./gradlew check`, `swift test`); build logic stays in `package.json`, Gradle or the build script that `./run` calls.
 - `verify` is the one entry point for checks: the pre-push hook and CI call `./run verify`, never the tools directly. With `CI` set, it only checks and never rewrites (`quality-gates.md`).
 - Put project-specific tasks, such as `mocks` or `deploy`, after the standard ones in `help`.
