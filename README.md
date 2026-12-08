@@ -110,7 +110,7 @@ Other installation options, with trade-offs, are in [INSTALL.md](INSTALL.md).
 | Native shells | PWA first; Capacitor or Tauri only on demand |
 | Desktop | Electron when cross-platform; native SwiftUI via SwiftPM when macOS only |
 | About item | Version, build number and commit from the build; repo and website links |
-| Feedback | "Send Feedback…" beside About: a native form posting to a Google Form |
+| Feedback | "Send Feedback…" beside About: a native form posting to one Google Form shared by every app |
 | Testing | Vitest · Playwright + Screenplay · JUnit 5 + MockK · Testcontainers · Swift Testing |
 
 Decision tree and the full rules in [technologies/README.md](technologies/README.md).
