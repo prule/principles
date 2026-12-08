@@ -47,6 +47,7 @@ Where does it run?
 | Quality gates | Format, lint, types, coverage, SonarQube, Renovate, as roles in any stack | [quality-gates.md](quality-gates.md) |
 | Environment | The dev VM, SonarQube edition, tool facts that date | [environment.md](environment.md) |
 | Repo layout | pnpm workspace monorepo | [repo-structure.md](repo-structure.md) |
+| Project tasks | `./run setup · dev · build · test · verify` in every repo | [run-script.md](run-script.md) |
 | Native shells | PWA first; Capacitor or Tauri only on demand | [packaging.md](packaging.md) |
 | Desktop, cross-platform | Electron: electron-vite + electron-builder, sandboxed renderer, typed IPC | [electron.md](electron.md) |
 | Desktop, macOS only | SwiftUI + AppKit via SwiftPM, Swift 6, no Xcode project | [macos-native.md](macos-native.md) |
